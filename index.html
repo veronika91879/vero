@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 Годом! 🎄✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-night">
+
+    <canvas id="fx-canvas"></canvas>
+    <div class="garland" id="garland"></div>
+
+    <div class="container">
+        <div class="theme-bar">
+            <span>🎨 Тема:</span>
+            <button class="theme-btn active" data-theme="theme-night">🌌 Ночь</button>
+            <button class="theme-btn" data-theme="theme-santa">🎅 Санта</button>
+            <button class="theme-btn" data-theme="theme-aurora">✨ Сияние</button>
+        </div>
+
+        <h1 id="main-title">🎄 До Нового 2027 Года осталось: ✨</h1>
+        <p class="subtitle">Кликни по небу для салюта, меняй темы, играй и создавай открытки!</p>
+
+        <div class="timer-box">
+            <div class="time-unit"><span id="days">00</span>Дней</div>
+            <div class="time-unit"><span id="hours">00</span>Часов</div>
+            <div class="time-unit"><span id="minutes">00</span>Минут</div>
+            <div class="time-unit"><span id="seconds">00</span>Секунд</div>
+        </div>
+
+        <div class="controls">
+            <button id="salute-btn">🎆 Залп салюта!</button>
+            <button class="green" id="auto-salute-btn">✨ Авто-салют: ВКЛ</button>
+            <button class="gold" id="music-btn">🎵 Музыка: ВЫКЛ</button>
+            <button id="test-ny-btn">⏱️ Тест 5 сек</button>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>🔮 Шар пожеланий</h2>
+                <input type="text" id="user-name" placeholder="Введи своё имя...">
+                <div id="wish-text">Нажми на кнопку, чтобы узнать предсказание на 2027 год!</div>
+                <div class="btn-row">
+                    <button id="new-wish-btn">✨ Предсказание</button>
+                    <button class="green" id="copy-wish-btn">📋 Копировать</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎄 Наряди ёлку</h2>
+                <p class="hint">Выбери игрушку и кликни по ёлке:</p>
+                <div class="toy-palette">
+                    <span class="toy-opt active" data-toy="🔴">🔴</span>
+                    <span class="toy-opt" data-toy="🟡">🟡</span>
+                    <span class="toy-opt" data-toy="🔵">🔵</span>
+                    <span class="toy-opt" data-toy="⭐">⭐</span>
+                    <span class="toy-opt" data-toy="🔔">🔔</span>
+                    <span class="toy-opt" data-toy="🍭">🍭</span>
+                    <span class="toy-opt" data-toy="🎀">🎀</span>
+                </div>
+                <div class="tree-area" id="tree-area">
+                    <div class="tree-shape">🎄</div>
+                </div>
+                <div class="btn-row">
+                    <button class="gold" id="clear-tree-btn">🧹 Снять игрушки</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎁 Поймай подарки</h2>
+                <div class="stats">
+                    Очки: <span id="catch-score">0</span> | 
+                    Рекорд: <span id="catch-best">0</span> | 
+                    Время: <span id="catch-time">30</span>с
+                </div>
+                <div id="catch-game"></div>
+                <button id="start-catch-btn">🎮 Начать игру</button>
+            </div>
+
+            <div class="card">
+                <h2>❄️ Найди пару</h2>
+                <div class="stats">Пар: <span id="mem-pairs">0</span> / 6 | Ходы: <span id="mem-moves">0</span></div>
+                <div class="memory-grid" id="memory-grid"></div>
+                <button class="green" id="reset-mem-btn">🔄 Перемешать</button>
+            </div>
+
+            <div class="card">
+                <h2>🧠 Новогодняя викторина</h2>
+                <div class="stats">Правильных ответов: <span id="quiz-score">0</span> / 6</div>
+                <div id="quiz-box">
+                    <div id="quiz-q">Нажми «Начать викторину», чтобы проверить знания о Новом годе!</div>
+                    <div id="quiz-opts" class="quiz-opts"></div>
+                </div>
+                <button class="gold" id="start-quiz-btn">🎯 Начать викторину</button>
+            </div>
+
+            <div class="card">
+                <h2>⛄ Собери снеговика</h2>
+                <p class="hint">Нажимай на кнопки, чтобы менять детали:</p>
+                <div class="snowman-stage">
+                    <div class="sm-hat" id="sm-hat">🎩</div>
+                    <div class="sm-head">
+                        <span id="sm-eyes">👀</span>
+                        <span id="sm-nose">🥕</span>
+                    </div>
+                    <div class="sm-scarf" id="sm-scarf">🧣</div>
+                    <div class="sm-body">⚪</div>
+                </div>
+                <div class="btn-row">
+                    <button id="btn-hat">🎩 Шапка</button>
+                    <button class="green" id="btn-eyes">👀 Глаза</button>
+                    <button class="gold" id="btn-nose">🥕 Нос</button>
+                    <button id="btn-scarf">🧣 Шарф</button>
+                </div>
+            </div>
+
+            <div class="card card-wide">
+                <h2>💌 Конструктор новогодней открытки</h2>
+                <div class="postcard-builder">
+                    <div class="postcard-controls">
+                        <input type="text" id="pc-to" placeholder="Кому (например: Дорогой маме)">
+                        <textarea id="pc-msg" rows="3" placeholder="Текст поздравления...">Пусть 2027 год принесёт счастье, тепло и исполнение самых заветных желаний!</textarea>
+                        <input type="text" id="pc-from" placeholder="От кого (например: От Саши)">
+
+                        <div class="pc-row">
+                            <span>Фон:</span>
+                            <button type="button" class="pc-bg-btn active" data-bg="night">🌌 Ночь</button>
+                            <button type="button" class="pc-bg-btn" data-bg="red">🎅 Красный</button>
+                            <button type="button" class="pc-bg-btn" data-bg="gold">✨ Золото</button>
+                        </div>
+
+                        <div class="pc-row">
+                            <span>Стикер:</span>
+                            <button type="button" class="pc-sticker-btn active" data-sticker="🎄">🎄</button>
+                            <button type="button" class="pc-sticker-btn" data-sticker="🎅">🎅</button>
+                            <button type="button" class="pc-sticker-btn" data-sticker="⛄">⛄</button>
+                            <button type="button" class="pc-sticker-btn" data-sticker="🥂">🥂</button>
+                            <button type="button" class="pc-sticker-btn" data-sticker="🎁">🎁</button>
+                        </div>
+
+                        <button type="button" class="green" id="download-pc-btn">📥 Скачать открытку (PNG)</button>
+                    </div>
+
+                    <div class="postcard-preview-wrap">
+                        <canvas id="postcard-canvas" width="420" height="520"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
